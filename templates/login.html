@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyborg — Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --brand-primary: #7c6af7;
+            --brand-glow: rgba(124, 106, 247, 0.18);
+            --surface: #1a1d27;
+            --surface-card: #20232f;
+            --surface-input: #13151e;
+            --border: rgba(255,255,255,0.08);
+            --text-muted: #7a7f99;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            background: var(--surface);
+            color: #e2e4f0;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,106,247,0.15), transparent);
+        }
+
+        .login-wrap {
+            width: 100%;
+            max-width: 420px;
+            padding: 1rem;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .brand-icon {
+            width: 80px; height: 80px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            box-shadow: 0 0 32px var(--brand-glow);
+        }
+        .brand-icon img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        .brand h1 { font-size: 1.5rem; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+        .brand p  { font-size: 0.875rem; color: var(--text-muted); margin: 0.25rem 0 0; }
+
+        .card-login {
+            background: var(--surface-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            background: var(--surface-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #e2e4f0;
+            padding: 0.65rem 0.9rem;
+            font-size: 0.925rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus {
+            background: var(--surface-input);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 0 3px var(--brand-glow);
+            color: #e2e4f0;
+        }
+        .form-control::placeholder { color: #3e4258; }
+
+        .input-icon-wrap { position: relative; }
+        .input-icon-wrap .bi {
+            position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
+            color: var(--text-muted); font-size: 0.9rem; pointer-events: none;
+        }
+        .input-icon-wrap .form-control { padding-left: 2.25rem; }
+
+        .form-text { font-size: 0.78rem; color: #4a4f6a; margin-top: 0.35rem; }
+
+        .btn-connect {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: linear-gradient(135deg, #7c6af7 0%, #5b8af0 100%);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+        .btn-connect:hover  { opacity: 0.88; }
+        .btn-connect:active { transform: scale(0.98); }
+
+        .alert {
+            border-radius: 10px;
+            font-size: 0.875rem;
+            border: none;
+            margin-bottom: 1.25rem;
+        }
+        .alert-danger  { background: rgba(220,53,69,0.15);  color: #f87f8d; }
+        .alert-success { background: rgba(25,135,84,0.15);  color: #5cc898; }
+        .alert-info    { background: rgba(13,202,240,0.12); color: #5bc8e8; }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.78rem;
+            color: #3e4258;
+        }
+        .footer-note span { color: #7c6af7; }
+    </style>
+</head>
+<body>
+    <div class="login-wrap">
+
+        <div class="brand">
+            <div class="brand-icon">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Cyborg Logo">
+        </div>
+            <h1>Cyborg</h1>
+            <!--<p>Powered by Claude AI &mdash; SQL Server Performance Analysis</p>-->
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card-login">
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="mb-3">
+                    <label for="server" class="form-label">SQL Instance / IP</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-server"></i>
+                        <input type="text" class="form-control" id="server" name="server"
+                               value="{{ request.form.server or 'localhost' }}"
+                               placeholder="e.g. localhost or SERVER\INSTANCE" required autofocus>
+                    </div>
+                    <div class="form-text">Hostname, IP address, or SERVER\INSTANCE</div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="pattern" class="form-label">Database Pattern</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-database"></i>
+                        <input type="text" class="form-control" id="pattern" name="pattern"
+                               value="{{ request.form.pattern or '%' }}"
+                               placeholder="e.g. app_% or specific_db" required>
+                    </div>
+                    <div class="form-text">Supports SQL LIKE wildcards (% matches any string)</div>
+                </div>
+
+                <button type="submit" class="btn-connect">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Connect &amp; Start Analysis
+                </button>
+            </form>
+        </div>
+
+        <div class="footer-note">
+            Using <span>Gemini Flash</span> via Gemini API
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

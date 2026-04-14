@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL-AI Agent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span>SQL-AI</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('chat_interface') }}" class="nav-item active">
+                <i class="bi bi-chat-dots"></i>
+                <span>Chat Agent</span>
+            </a>
+            <a href="{{ url_for('trends') }}" class="nav-item">
+                <i class="bi bi-graph-up-arrow"></i>
+                <span>Trends</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-connection">
+            <div class="conn-label">Connected to</div>
+            <div class="conn-server"><i class="bi bi-server"></i> {{ server }}</div>
+            <div class="conn-pattern"><i class="bi bi-filter"></i> {{ pattern }}</div>
+            <a href="{{ url_for('logout') }}" class="btn-disconnect">
+                <i class="bi bi-box-arrow-right"></i> Disconnect
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+                <i class="bi bi-layout-sidebar"></i>
+            </button>
+            <div class="topbar-title">Chat Agent</div>
+            <div class="topbar-actions">
+                <button class="btn-icon" id="clearBtn" title="Clear conversation">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Chat output -->
+        <main id="output-window">
+            <!-- messages injected by main.js -->
+        </main>
+
+        <!-- Input footer -->
+        <footer class="input-footer">
+            <form id="input-form">
+                <div class="input-wrap">
+                    <input type="text" id="input-box"
+                           placeholder="Ask a question or type 'help'…"
+                           autocomplete="off">
+                    <button id="submit-button" type="submit">
+                        <i class="bi bi-send-fill"></i>
+                    </button>
+                </div>
+                <div class="input-hints">
+                    <span>Try: <em>blocking</em></span>
+                    <span>·</span>
+                    <span><em>top queries in last 30 min</em></span>
+                    <span>·</span>
+                    <span><em>analyze server performance in last 1 hour</em></span>
+                </div>
+            </form>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

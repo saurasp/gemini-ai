@@ -1,0 +1,12 @@
+# requirements.txt
+pandas
+pyodbc
+python-dotenv
+google-genai
+dateparser
+Flask
+Markdown
+#python -m pip install Markdown
+google-cloud-aiplatform
+google-generativeai
+Flask-Session
