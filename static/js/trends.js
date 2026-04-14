@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
                         <ul class="stats-list q-stats"></ul>
                         <button class="btn-analyze analyze-btn">
-                            <i class="bi bi-robot"></i> Analyze with Claude AI
+                            <i class="bi bi-robot"></i> Analyze with Gemini AI
                         </button>
                     </div>
                 </div>
@@ -104,10 +104,10 @@ document.addEventListener('DOMContentLoaded', function () {
     function showLoading(container) {
         container.innerHTML = `
             <div class="analysis-box">
-                <div class="analysis-box-header">Claude AI Analysis</div>
+                <div class="analysis-box-header">Gemini AI Analysis</div>
                 <div class="analysis-box-body" style="display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:.875rem;">
                     <div class="dots"><span></span><span></span><span></span></div>
-                    Analyzing with Claude…
+                    Analyzing with Gemini…
                 </div>
             </div>`;
     }
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             analysisContainer.innerHTML = `
                 <div class="placeholder-msg">
-                    Click "Analyze with Claude AI" to get AI-powered insights on this query.
+                    Click "Analyze with Gemini AI" to get AI-powered insights on this query.
                 </div>`;
         }
 
